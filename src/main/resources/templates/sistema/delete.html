@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Solicitação</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Excluir Solicitação</h1>
+
+    <div class="alert alert-danger">
+        <p>Tem certeza que deseja excluir a solicitação de <strong th:text="${sistema.nomeSolicitante}"></strong>?</p>
+    </div>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Solicitante</th>
+            <td th:text="${sistema.nomeSolicitante}"></td>
+        </tr>
+        <tr>
+            <th>Descrição do Problema</th>
+            <td th:text="${sistema.descricaoProblema}"></td>
+        </tr>
+        <tr>
+            <th>Data Solicitação</th>
+            <td th:text="${#temporals.format(sistema.dataSolicitacao, 'dd/MM/yyyy HH:mm')}"></td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td th:text="${sistema.status}"></td>
+        </tr>
+    </table>
+
+    <form th:action="@{/sistema/delete/{id}(id=${sistema.id})}" method="post">
+        <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+        <a th:href="@{/sistema}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

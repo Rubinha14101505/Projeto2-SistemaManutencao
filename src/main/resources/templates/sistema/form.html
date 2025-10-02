@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:unless="${sistema.id == null}">Editar Solicitação</title>
+    <title th:if="${sistema.id == null}">Nova Solicitação</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 th:text="${sistema.id == null} ? 'Nova Solicitação' : 'Editar Solicitação'"></h2>
+    <form th:action="@{${sistema.id == null} ? '/sistema/create' : '/sistema/edit/' + ${sistema.id}}" 
+          th:object="${sistema}" method="post">
+        
+        <div class="mb-3">
+            <label for="nomeSolicitante" class="form-label">Nome do Solicitante</label>
+            <input type="text" class="form-control" id="nomeSolicitante" th:field="*{nomeSolicitante}">
+            <div class="text-danger" th:if="${#fields.hasErrors('nomeSolicitante')}" th:errors="*{nomeSolicitante}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="descricaoProblema" class="form-label">Descrição do Problema</label>
+            <textarea class="form-control" id="descricaoProblema" th:field="*{descricaoProblema}" rows="3"></textarea>
+            <div class="text-danger" th:if="${#fields.hasErrors('descricaoProblema')}" th:errors="*{descricaoProblema}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a th:href="@{/sistema}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Manutenção</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1>Sistema de Manutenção</h1>
+        <a class="btn btn-primary mb-3" th:href="@{/sistema/create}">Nova Solicitação</a>
+
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Solicitante</th>
+                    <th>Descrição do Problema</th>
+                    <th>Data Solicitação</th>
+                    <th>Status</th>
+                    <th>Data Encerramento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="sistema : ${sistemas}">
+                    <td th:text="${sistema.nomeSolicitante}"></td>
+                    <td th:text="${sistema.descricaoProblema}"></td>
+                    <td th:text="${#temporals.format(sistema.dataSolicitacao, 'dd/MM/yyyy HH:mm')}"></td>
+                    
+                    <td>
+                        <span th:text="${sistema.status} ? ${sistema.status} : 'NULL'"
+                            style="color: red; font-weight: bold;"></span>
+                        <br>
+                        <span th:if="${sistema.status == 'ABERTA'}"
+                            class="badge badge-status badge-aberta">Aberta</span>
+                        <span th:if="${sistema.status == 'EM_ANDAMENTO'}" class="badge badge-status badge-andamento">Em
+                            Andamento</span>
+                        <span th:if="${sistema.status == 'FINALIZADA'}"
+                            class="badge badge-status badge-finalizada">Finalizada</span>
+                        <span th:if="${sistema.status == null}" class="badge bg-secondary">NULL</span>
+                    </td>
+                    <td th:text="${sistema.dataEncerramento != null} ? 
+                ${#temporals.format(sistema.dataEncerramento, 'dd/MM/yyyy HH:mm')} : '---'"></td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" th:href="@{/sistema/edit/{id}(id=${sistema.id})}"
+                            th:if="${sistema.status != 'FINALIZADA'}">Editar</a>
+
+                        <a class="btn btn-sm btn-danger" th:href="@{/sistema/delete/{id}(id=${sistema.id})}">Excluir</a>
+
+                        <form th:action="@{/sistema/iniciar/{id}(id=${sistema.id})}" method="post"
+                            style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-info">Iniciar</button>
+                        </form>
+
+                        <form th:action="@{/sistema/finalizar/{id}(id=${sistema.id})}" method="post"
+                            style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-success"
+                                th:disabled="${sistema.status == 'FINALIZADA'}">Finalizar</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>
